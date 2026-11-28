@@ -1,0 +1,2524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Types of Procedure Text</title>
+    <style>
+      :root {
+        --ink: #17202f;
+        --cream: #f7f1e5;
+        --coral: #e8553d;
+        --teal: #1b8a8f;
+        --sun: #f4b942;
+        --navy: #10192b;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --serif: Georgia, "Times New Roman", serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 40%, #16213a, #05080f);
+        font-family: var(--sans);
+        overscroll-behavior: none;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+      #deck {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1280px;
+        height: 720px;
+        transform-origin: center;
+        overflow: hidden;
+        background: var(--cream);
+      }
+      .s {
+        position: absolute;
+        inset: 0;
+        padding: 58px 80px;
+        background: var(--cream);
+        color: var(--ink);
+        opacity: 0;
+        visibility: hidden;
+        transform: translate3d(0, 6%, 0);
+        transition:
+          opacity 0.3s ease,
+          transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1),
+          visibility 0s 0.45s;
+        overflow: hidden;
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+        z-index: 0;
+      }
+      .s.on {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        z-index: 2;
+        transition:
+          opacity 0.35s ease 0.04s,
+          transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+      }
+      .s.out {
+        visibility: visible;
+        z-index: 1;
+      }
+      .s.out .a {
+        opacity: 1;
+        animation: none;
+      }
+      .s.pv {
+        transform: translate3d(0, -6%, 0);
+      }
+      .dark {
+        background: var(--navy);
+        color: #fff;
+      }
+      .a {
+        opacity: 0;
+      }
+      .s.on .a {
+        animation: up 0.45s ease-out both;
+        animation-delay: calc(var(--i, 0) * 40ms + 90ms);
+      }
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes fl {
+        50% {
+          transform: translate(30px, -24px) scale(1.08);
+        }
+      }
+      @keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes dash {
+        to {
+          stroke-dashoffset: -40;
+        }
+      }
+      .k {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--coral);
+        margin-bottom: 10px;
+      }
+      h2 {
+        font-family: var(--serif);
+        font-size: 52px;
+        line-height: 1.08;
+        margin-bottom: 26px;
+      }
+      h3 {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      p,
+      li {
+        font-size: 23px;
+        line-height: 1.4;
+      }
+      .ft {
+        position: absolute;
+        left: 80px;
+        bottom: 22px;
+        font-size: 14px;
+        opacity: 0.5;
+        letter-spacing: 0.08em;
+      }
+      .row {
+        display: flex;
+        gap: 24px;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .f1 {
+        flex: 1;
+      }
+      .card {
+        background: #fff;
+        border-radius: 22px;
+        padding: 22px 26px;
+        box-shadow: 0 10px 30px rgba(23, 32, 47, 0.09);
+      }
+      .card.c {
+        background: var(--coral);
+        color: #fff;
+      }
+      .card.t {
+        background: var(--teal);
+        color: #fff;
+      }
+      .card.y {
+        background: var(--sun);
+      }
+      .card.n {
+        background: var(--navy);
+        color: #fff;
+      }
+      .chip {
+        display: inline-block;
+        padding: 7px 16px;
+        border-radius: 99px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 19px;
+        font-weight: 600;
+        margin: 0 8px 8px 0;
+      }
+      .chip.c {
+        background: var(--coral);
+      }
+      .chip.t {
+        background: var(--teal);
+      }
+      .chip.y {
+        background: var(--sun);
+        color: var(--ink);
+      }
+      .num {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--coral);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 22px;
+        flex: none;
+      }
+      .big {
+        font-size: 56px;
+        line-height: 1;
+      }
+      .sm {
+        font-size: 19px;
+        line-height: 1.35;
+      }
+      .ex {
+        font-style: italic;
+        color: var(--teal);
+        font-size: 19px;
+        margin-top: 6px;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(8px);
+        animation: fl 11s ease-in-out infinite;
+      }
+      .o1 {
+        width: 420px;
+        height: 420px;
+        background: var(--coral);
+        opacity: 0.35;
+        right: -90px;
+        top: -120px;
+      }
+      .o2 {
+        width: 320px;
+        height: 320px;
+        background: var(--teal);
+        opacity: 0.4;
+        left: -80px;
+        bottom: -110px;
+        animation-delay: -5s;
+      }
+      .id {
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 24px;
+        padding: 26px 30px;
+        backdrop-filter: blur(6px);
+      }
+      .id h4 {
+        font-family: var(--serif);
+        font-size: 30px;
+        color: var(--sun);
+        margin-bottom: 8px;
+      }
+      .id ul {
+        list-style: none;
+        margin-bottom: 10px;
+      }
+      .id li,
+      .id p {
+        font-size: 20px;
+        line-height: 1.5;
+      }
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 10px;
+      }
+      th {
+        padding: 14px;
+        border-radius: 16px;
+        color: #fff;
+        font-size: 22px;
+      }
+      td {
+        background: #fff;
+        border-radius: 16px;
+        padding: 14px 16px;
+        font-size: 18px;
+        line-height: 1.35;
+        vertical-align: top;
+      }
+      td:first-child {
+        background: none;
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--coral);
+        width: 110px;
+      }
+      .hl {
+        padding: 2px 8px;
+        border-radius: 8px;
+      }
+      .hg {
+        background: #fbd3cb;
+      }
+      .hm {
+        background: #bfe6e6;
+      }
+      .hs {
+        background: #fbe6b0;
+      }
+      .wrong {
+        color: #c0392b;
+        text-decoration: line-through;
+        font-size: 18px;
+      }
+      .right {
+        color: #16795b;
+        font-weight: 600;
+        font-size: 18px;
+      }
+      #ui {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(transparent, rgba(5, 8, 15, 0.85));
+        transition: opacity 0.4s;
+        z-index: 20;
+      }
+      #ui.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #ui button,
+      .st {
+        border: 0;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        font: 600 16px var(--sans);
+        min-width: 44px;
+        height: 44px;
+        padding: 0 12px;
+        cursor: pointer;
+      }
+      #ui button:active,
+      #ui button:focus-visible {
+        background: var(--coral);
+        outline: none;
+      }
+      #cnt,
+      #tm {
+        color: #fff;
+        font: 600 15px var(--sans);
+        min-width: 56px;
+        text-align: center;
+      }
+      #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        background: var(--coral);
+        width: 0;
+        transition: width 0.5s;
+        z-index: 30;
+      }
+      #notes {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 70px;
+        width: min(760px, 94vw);
+        background: rgba(16, 25, 43, 0.94);
+        color: #fff;
+        border-radius: 16px;
+        padding: 14px 20px;
+        font-size: 17px;
+        line-height: 1.4;
+        z-index: 19;
+        display: none;
+      }
+      #notes.on {
+        display: block;
+      }
+      #ov,
+      #start {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(5, 8, 15, 0.94);
+        color: #fff;
+        display: none;
+      }
+      #ov.on {
+        display: block;
+        overflow: auto;
+        padding: 24px;
+      }
+      #start {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        text-align: center;
+        padding: 20px;
+      }
+      #start.off {
+        display: none;
+      }
+      #start h1 {
+        font-family: var(--serif);
+        font-size: clamp(28px, 6vw, 56px);
+      }
+      #start p {
+        opacity: 0.7;
+      }
+      .go {
+        border: 0;
+        border-radius: 99px;
+        background: var(--coral);
+        color: #fff;
+        font: 700 22px var(--sans);
+        padding: 16px 44px;
+        cursor: pointer;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      #grid button {
+        background: #1b2640;
+        border: 2px solid transparent;
+        border-radius: 14px;
+        color: #fff;
+        padding: 18px 12px;
+        text-align: left;
+        font: 600 16px var(--sans);
+        cursor: pointer;
+        min-height: 84px;
+      }
+      #grid button b {
+        display: block;
+        color: var(--sun);
+        font-size: 24px;
+      }
+      #grid button.cur {
+        border-color: var(--coral);
+      }
+      body {
+        position: fixed;
+        inset: 0;
+      }
+      #deck {
+        will-change: transform;
+        backface-visibility: hidden;
+      }
+      #toast {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #fff;
+        color: var(--ink);
+        padding: 10px 18px;
+        border-radius: 12px;
+        font: 600 15px var(--sans);
+        z-index: 60;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        max-width: 90vw;
+        text-align: center;
+      }
+      #toast.on {
+        opacity: 1;
+      }
+      #rot {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        top: 10px;
+        z-index: 50;
+        display: none;
+        align-items: center;
+        gap: 10px;
+        background: var(--sun);
+        color: var(--ink);
+        padding: 10px 14px;
+        border-radius: 14px;
+        font: 600 14px var(--sans);
+      }
+      #rot.on {
+        display: flex;
+      }
+      #rot button {
+        margin-left: auto;
+        border: 0;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #fff;
+        padding: 8px 14px;
+        font: 600 14px var(--sans);
+      }
+      @media (max-width: 640px) {
+        #ui {
+          gap: 4px;
+        }
+        #ui button {
+          min-width: 38px;
+          height: 38px;
+          padding: 0 6px;
+          font-size: 14px;
+        }
+        #cnt,
+        #tm {
+          font-size: 13px;
+          min-width: 44px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .s,
+        .s.on {
+          transition-duration: 0.01s !important;
+        }
+        .s.on .a {
+          animation-duration: 0.01s !important;
+          animation-delay: 0s !important;
+        }
+        .orb {
+          animation: none;
+        }
+      }
+      #ui {
+        left: auto;
+        right: calc(14px + env(safe-area-inset-right, 0px));
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        padding: 0;
+        background: none;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      #menu {
+        display: none;
+        background: rgba(16, 25, 43, 0.94);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      }
+      #ui.open #menu {
+        display: block;
+        animation: up 0.25s both;
+      }
+      .mg {
+        display: grid;
+        grid-template-columns: repeat(3, 64px);
+        gap: 8px;
+      }
+      .mi {
+        display: flex;
+        justify-content: space-between;
+        color: #fff;
+        font: 600 14px var(--sans);
+        margin: 0 4px 10px;
+      }
+      #ui .mg button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        width: 64px;
+        height: 60px;
+        min-width: 0;
+        padding: 0;
+        font-size: 20px;
+      }
+      #ui small {
+        font-size: 11px;
+        font-weight: 600;
+        opacity: 0.8;
+      }
+      #ui i {
+        font-style: normal;
+      }
+      #ui button#fab {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: var(--coral);
+        font-size: 22px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      }
+      #notes {
+        bottom: auto;
+        top: 14px;
+      }
+      .pt {
+        position: absolute;
+        right: 80px;
+        top: 26px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        opacity: 0.55;
+      }
+      .sec.s1 {
+        background: var(--coral);
+      }
+      .sec.s2 {
+        background: var(--teal);
+      }
+      .sec.s3 {
+        background: var(--sun);
+        color: var(--ink);
+      }
+      .sec .k {
+        color: inherit;
+        opacity: 0.8;
+      }
+      #grid button.sec {
+        background: var(--coral);
+      }
+      .ph {
+        position: relative;
+        width: 470px;
+        flex: none;
+        border-radius: 28px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .ph img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .st {
+        margin-left: 22px;
+      }
+      .st li {
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      :root {
+        --b: #066cf4;
+        --cream: #e8e8e8;
+        --ink: #0b0b0b;
+        --coral: #066cf4;
+        --teal: #066cf4;
+        --sun: #9ec3fa;
+        --navy: #066cf4;
+        --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      .s.g {
+        padding: 0;
+        background: #e8e8e8;
+        color: #0b0b0b;
+      }
+      .ft,
+      .pt {
+        display: none;
+      }
+      .s.g h1,
+      .s.g h2 {
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        line-height: 0.95;
+        margin: 0;
+      }
+      .s.g h4 {
+        font-size: 21px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin: 0 0 10px;
+      }
+      .s.g p,
+      .s.g li {
+        font-size: 19px;
+        line-height: 1.45;
+      }
+      .top {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 20px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        z-index: 2;
+      }
+      .ftr {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        bottom: 20px;
+        border-top: 1px solid #9a9a9a;
+        padding-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+      .panel {
+        position: absolute;
+        background: #066cf4;
+        color: #fff;
+      }
+      .rule {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.35);
+      }
+      .pill {
+        display: inline-block;
+        border: 1.5px solid #066cf4;
+        color: #066cf4;
+        border-radius: 99px;
+        padding: 4px 14px;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 6px 8px 0;
+      }
+      .ph {
+        border-radius: 28px;
+      }
+      .col2 {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        justify-content: center;
+        min-width: 0;
+      }
+      .hr {
+        height: 1px;
+        background: #b9b9b9;
+      }
+      .step {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin: 7px 0;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      .step i {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #066cf4;
+        color: #fff;
+        font: 700 14px/26px var(--sans);
+        text-align: center;
+      }
+      .lb {
+        position: absolute;
+        left: 28px;
+        top: 24px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #fff;
+      }
+      .s.g h4 {
+        font-size: 17px;
+        letter-spacing: 0.04em;
+      }
+      .s.g {
+        background: #f3f6fd;
+      }
+      .col2 {
+        background: #e6edfb;
+        border-radius: 32px;
+        padding: 30px 36px;
+      }
+      .hr {
+        background: #c3cde3;
+      }
+      .col2 p {
+        font-size: 20px;
+      }
+      .step {
+        font-size: 20px;
+      }
+      .step i {
+        background: #d8e4ff;
+        color: #0a3a8f;
+      }
+      .lb {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 6px 14px;
+        border-radius: 99px;
+        left: 22px;
+        top: 20px;
+      }
+      .ph {
+        border-radius: 36px !important;
+      }
+      ul[data-g="members"] li {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 99px;
+        padding: 6px 18px;
+        margin: 0 8px 8px 0;
+      }
+      #ui button#fab {
+        border-radius: 20px;
+        width: 58px;
+        height: 58px;
+        background: #d8e4ff;
+        color: #001a41;
+      }
+      #menu {
+        background: #e8eefb;
+        border-radius: 28px;
+      }
+      #ui .mg button {
+        background: #d8e4ff;
+        color: #001a41;
+        border-radius: 20px;
+      }
+      #ui .mg button:active {
+        background: #066cf4;
+        color: #fff;
+      }
+      #cnt,
+      #tm,
+      .mi {
+        color: #001a41;
+      }
+      ul[data-g="members"] {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      ul[data-g="members"] li.mb {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        background: none;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+        max-width: 170px;
+        text-align: center;
+      }
+      .mb b {
+        font-size: 19px;
+        line-height: 1.2;
+      }
+      .av {
+        position: relative;
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        border: 3px solid #fff;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        cursor: default;
+        font-size: 30px;
+      }
+      .av img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+      .av.has img {
+        display: block;
+      }
+      .av.has span {
+        display: none;
+      }
+      #ui {
+        position: fixed;
+        inset: 0;
+        display: block;
+        padding: 0;
+        background: none;
+        pointer-events: none;
+      }
+      #ui > * {
+        pointer-events: auto;
+      }
+      #ui.hide > * {
+        pointer-events: none;
+      }
+      #rail {
+        --sc: 0.075;
+        --tw: 96px;
+        position: fixed;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        max-height: calc(100% - 90px);
+        overflow-y: auto;
+        scrollbar-width: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 24px;
+        background: rgba(16, 25, 43, 0.8);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      }
+      #rail::-webkit-scrollbar {
+        display: none;
+      }
+      #rail button {
+        position: relative;
+        flex: none;
+        width: var(--tw);
+        height: calc(var(--tw) * 0.5625);
+        min-width: 0;
+        padding: 0;
+        border: 2px solid transparent;
+        border-radius: 14px;
+        background: none;
+        overflow: hidden;
+        box-sizing: content-box;
+        cursor: pointer;
+      }
+      #rail button.cur {
+        border-color: #9ec3fa;
+        box-shadow: 0 0 0 2px rgba(158, 195, 250, 0.35);
+      }
+      .th {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #fff;
+        pointer-events: none;
+      }
+      .th .tc {
+        position: absolute !important;
+        left: 0;
+        top: 0;
+        width: 1280px;
+        height: 720px;
+        transform: scale(var(--sc)) !important;
+        transform-origin: 0 0;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transition: none !important;
+        z-index: auto !important;
+      }
+      .th .tc * {
+        animation: none !important;
+      }
+      .th .tc .a {
+        opacity: 1 !important;
+      }
+      .nm {
+        position: absolute;
+        left: 5px;
+        top: 5px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border-radius: 99px;
+        background: #066cf4;
+        color: #fff;
+        font: 700 12px/20px var(--sans);
+        text-align: center;
+      }
+      #ui button#b-fs {
+        position: fixed;
+        right: calc(14px + env(safe-area-inset-right, 0px));
+        top: calc(14px + env(safe-area-inset-top, 0px));
+        width: 46px;
+        height: 46px;
+        min-width: 0;
+        padding: 0;
+        border-radius: 16px;
+        background: #d8e4ff;
+        color: #001a41;
+        font-size: 21px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      }
+      #b-fs i {
+        font-style: normal;
+      }
+      @media (max-height: 520px) {
+        #rail {
+          --sc: 0.0625;
+          --tw: 80px;
+        }
+      }
+      #ui,
+      #ui.hide {
+        position: fixed;
+        inset: 0 auto 0 0;
+        display: flex;
+        flex-direction: column;
+        width: max-content;
+        background: #0e1626;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0;
+        pointer-events: auto;
+        opacity: 1;
+        z-index: 20;
+      }
+      #ui.hide > * {
+        pointer-events: auto;
+      }
+      #rail {
+        position: static;
+        transform: none;
+        max-height: none;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        background: none;
+        box-shadow: none;
+        backdrop-filter: none;
+        border-radius: 0;
+        padding: 12px 10px;
+        gap: 12px;
+        scrollbar-width: none;
+      }
+      #rail button {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        width: auto;
+        height: auto;
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
+        box-sizing: border-box;
+        background: none;
+        box-shadow: none;
+      }
+      #rail button.cur {
+        box-shadow: none;
+      }
+      .th {
+        flex: none;
+        width: var(--tw);
+        height: calc(var(--tw) * 0.5625);
+        box-sizing: content-box;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+      #rail button.cur .th {
+        border-color: #7fb0ff;
+      }
+      .nm {
+        position: static;
+        min-width: 14px;
+        height: auto;
+        padding: 0;
+        margin-top: 4px;
+        background: none;
+        color: #8f9bb5;
+        font: 600 12px/1.2 var(--sans);
+        text-align: right;
+      }
+      #rail button.cur .nm {
+        color: #fff;
+      }
+      #ui button#b-fs {
+        position: static;
+        flex: none;
+        width: calc(100% - 20px);
+        height: 42px;
+        margin: 0 10px 12px;
+        border-radius: 14px;
+        box-shadow: none;
+        background: #d8e4ff;
+        color: #001a41;
+        font-size: 20px;
+      }
+      @media (max-width: 700px) {
+        #rail {
+          --sc: 0.05;
+          --tw: 64px;
+        }
+      }
+      #rot {
+        left: auto;
+        right: 10px;
+        top: auto;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        padding: 6px 8px 6px 14px;
+        border-radius: 99px;
+        font: 600 12px var(--sans);
+        background: rgba(16, 25, 43, 0.92);
+        color: #fff;
+        gap: 8px;
+      }
+      #rot button {
+        padding: 2px 9px;
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+        font-size: 12px;
+        border-radius: 99px;
+      }
+      .col2 {
+        padding: 32px 40px;
+        gap: 22px;
+      }
+      .col2 h4 {
+        margin-bottom: 12px;
+      }
+      .col2 p {
+        line-height: 1.5;
+      }
+      .step {
+        margin: 10px 0;
+      }
+      .av {
+        width: 112px;
+        height: 112px;
+      }
+      ul[data-g="members"] {
+        gap: 36px;
+      }
+      ul[data-g="members"] li.mb {
+        max-width: none;
+        gap: 12px;
+      }
+      .mb b {
+        font-size: 20px;
+      }
+      @keyframes aog-in {
+        from {
+          opacity: 0;
+          transform: translateY(calc(var(--dir, 1) * 70px))
+            rotate(calc(var(--dir, 1) * 2.5deg)) scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes aog-out {
+        to {
+          opacity: 0;
+          transform: translateY(calc(var(--dir, 1) * -60px)) scale(0.94);
+        }
+      }
+      .aog7 .s.on .a {
+        animation: aog-in 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+        animation-delay: calc(var(--i, 0) * 50ms + 60ms);
+        translate: calc(var(--px, 0) * var(--d, 6) * 1px)
+          calc(var(--py, 0) * var(--d, 6) * 1px);
+      }
+      .aog7 .s.out .a {
+        opacity: 1;
+        animation: aog-out 0.4s ease-in both;
+        animation-delay: calc(var(--i, 0) * 20ms);
+      }
+      .aog7 .s :is(.a, .card, .step, .ph, h1, h2, .id) {
+        transition:
+          translate 0.2s linear,
+          scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .aog7 .pop {
+        scale: 0.94;
+      }
+      .aog7 .ph.pop {
+        scale: 0.97;
+        rotate: -2.5deg;
+      }
+      .aog7 .s.on :is(.card, .step, .ph, .id) {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body class="aog7">
+    <div id="bar"></div>
+    <div id="deck">
+      <section
+        class="s g"
+        data-t="Title"
+        data-note="Read the title. We will look at four types."
+      >
+        <div
+          class="panel a"
+          style="
+            left: 80px;
+            right: 0;
+            top: 60px;
+            bottom: 60px;
+            border-radius: 56px 0 0 56px;
+            overflow: hidden;
+          "
+        >
+          <div
+            style="
+              position: absolute;
+              left: 0;
+              right: 0;
+              top: 215px;
+              height: 1px;
+              background: rgba(255, 255, 255, 0.35);
+            "
+          ></div>
+          <div
+            style="
+              position: absolute;
+              right: 48px;
+              top: 0;
+              bottom: 0;
+              width: 1px;
+              background: rgba(255, 255, 255, 0.35);
+            "
+          ></div>
+          <div style="position: absolute; right: 100px; top: 56px">
+            <svg
+              width="110"
+              height="110"
+              viewBox="0 0 100 100"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2"
+            >
+              <path d="M10 90L90 10M30 10H90V70" />
+            </svg>
+          </div>
+          <div
+            style="
+              position: absolute;
+              right: 88px;
+              bottom: 56px;
+              text-align: right;
+            "
+          >
+            <h1 class="a" style="font-size: 100px">
+              TYPES OF<br />PROCEDURE<br />TEXT
+            </h1>
+            <p
+              class="a"
+              style="font-size: 16px; letter-spacing: 0.06em; margin-top: 30px"
+            >
+              UNDERSTANDING INSTRUCTIONS, RECIPES, MANUALS, AND DIRECTIONS.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="s g"
+        data-t="Introduction"
+        data-note="Greet the class and introduce the group."
+      >
+        <div
+          class="panel"
+          style="
+            left: 40px;
+            right: 40px;
+            top: 52px;
+            bottom: 52px;
+            padding: 56px 72px;
+            border-radius: 40px;
+          "
+        >
+          <div
+            class="row"
+            style="justify-content: space-between; align-items: flex-start"
+          >
+            <h1 class="a" style="font-size: 84px">MEET THE<br />GROUP</h1>
+            <div class="a">
+              <svg viewBox="0 0 100 100" width="130" height="130">
+                <g fill="#fff">
+                  <rect x="43" y="4" width="14" height="92" rx="7" />
+                  <rect
+                    x="43"
+                    y="4"
+                    width="14"
+                    height="92"
+                    rx="7"
+                    transform="rotate(60 50 50)"
+                  />
+                  <rect
+                    x="43"
+                    y="4"
+                    width="14"
+                    height="92"
+                    rx="7"
+                    transform="rotate(120 50 50)"
+                  />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="rule" style="margin: 36px 0 34px"></div>
+          <div class="row a" style="gap: 80px; align-items: flex-start">
+            <div class="f1">
+              <h4>Members</h4>
+              <ul
+                data-g="members"
+                style="list-style: none; margin-top: 16px"
+              ></ul>
+            </div>
+            <div class="f1">
+              <h4>Class &amp; School</h4>
+              <p style="margin-top: 14px; line-height: 1.6">
+                <span data-g="cls"></span><br /><span data-g="school"></span>
+              </p>
+              <h4 style="margin-top: 28px">Teacher</h4>
+              <p style="margin-top: 14px" data-g="teacher"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="s g"
+        data-t="Recipe Text"
+        data-note="Explains how to cook or prepare food and drinks. Point to the picture, read the example, then the key features."
+      >
+        <div
+          class="panel a"
+          style="
+            left: 0;
+            right: 30px;
+            top: 36px;
+            height: 104px;
+            border-radius: 0 60px 60px 0;
+            overflow: hidden;
+          "
+        >
+          <h2
+            style="
+              position: absolute;
+              left: 80px;
+              top: 0;
+              bottom: 0;
+              margin: 0;
+              display: flex;
+              align-items: center;
+              font-size: 58px;
+            "
+          >
+            Recipe Text
+          </h2>
+          <div style="position: absolute; right: -30px; top: 2px">
+            <svg viewBox="0 0 100 100" width="170" height="170">
+              <g fill="#fff">
+                <rect x="43" y="4" width="14" height="92" rx="7" />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(60 50 50)"
+                />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(120 50 50)"
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div
+          class="row"
+          style="
+            position: absolute;
+            left: 80px;
+            right: 80px;
+            top: 172px;
+            gap: 48px;
+            height: 490px;
+          "
+        >
+          <div
+            class="ph a"
+            data-img="recipe"
+            style="
+              width: 460px;
+              height: 490px;
+              border-radius: 28px;
+              background: #066cf4;
+            "
+          >
+            <span class="lb">TYPE 01</span
+            ><svg viewBox="0 0 400 400" width="360">
+              <g>
+                <rect
+                  x="80"
+                  y="40"
+                  width="220"
+                  height="310"
+                  rx="18"
+                  fill="#fff"
+                />
+                <path
+                  d="M80 58a18 18 0 0 1 18-18H282a18 18 0 0 1 18 18V104H80Z"
+                  fill="#0a2a66"
+                />
+                <text
+                  x="190"
+                  y="86"
+                  text-anchor="middle"
+                  font-size="28"
+                  font-weight="800"
+                  fill="#fff"
+                  font-family="Arial"
+                >
+                  RECIPE
+                </text>
+                <circle cx="125" cy="150" r="12" fill="#066CF4" />
+                <path
+                  d="M119 150L124 155L132 145"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="150"
+                  y="144"
+                  width="120"
+                  height="12"
+                  rx="6"
+                  fill="#cfe1fd"
+                />
+                <circle cx="125" cy="195" r="12" fill="#066CF4" />
+                <path
+                  d="M119 195L124 200L132 190"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="150"
+                  y="189"
+                  width="100"
+                  height="12"
+                  rx="6"
+                  fill="#cfe1fd"
+                />
+                <circle cx="125" cy="240" r="12" fill="#066CF4" />
+                <path
+                  d="M119 240L124 245L132 235"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="150"
+                  y="234"
+                  width="125"
+                  height="12"
+                  rx="6"
+                  fill="#cfe1fd"
+                />
+                <circle cx="125" cy="285" r="12" fill="#066CF4" />
+                <path
+                  d="M119 285L124 290L132 280"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="150"
+                  y="279"
+                  width="90"
+                  height="12"
+                  rx="6"
+                  fill="#cfe1fd"
+                />
+              </g>
+              <g transform="rotate(25 335 300)">
+                <ellipse cx="335" cy="262" rx="28" ry="38" fill="#cfe1fd" />
+                <rect
+                  x="327"
+                  y="296"
+                  width="16"
+                  height="84"
+                  rx="8"
+                  fill="#cfe1fd"
+                />
+              </g>
+            </svg>
+          </div>
+          <div class="a f1 col2">
+            <div>
+              <h4>About</h4>
+              <p>
+                Explains how to cook or prepare food and drinks. Its purpose is
+                to help readers make a dish.
+              </p>
+            </div>
+            <div class="hr"></div>
+            <div>
+              <h4>Example: How to Make a Simple Fruit Salad</h4>
+              <p style="margin: 0 0 6px">
+                <b>Ingredients:</b> 2 apples, 1 banana, 1 cup of grapes, 3 tbsp
+                yogurt.
+              </p>
+              <div class="step">
+                <i>1</i><span>Wash and cut the fruit into small pieces.</span>
+              </div>
+              <div class="step">
+                <i>2</i><span>Put the fruit in a large bowl.</span>
+              </div>
+              <div class="step"><i>3</i><span>Add the yogurt.</span></div>
+              <div class="step">
+                <i>4</i><span>Mix gently and serve cold.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="s g"
+        data-t="How-to Text"
+        data-note="Guides the reader to do an activity or make something. Point to the picture, read the example, then the key features."
+      >
+        <div
+          class="panel a"
+          style="
+            left: 0;
+            right: 30px;
+            top: 36px;
+            height: 104px;
+            border-radius: 0 60px 60px 0;
+            overflow: hidden;
+          "
+        >
+          <h2
+            style="
+              position: absolute;
+              left: 80px;
+              top: 0;
+              bottom: 0;
+              margin: 0;
+              display: flex;
+              align-items: center;
+              font-size: 58px;
+            "
+          >
+            How-to Text
+          </h2>
+          <div style="position: absolute; right: -30px; top: 2px">
+            <svg viewBox="0 0 100 100" width="170" height="170">
+              <g fill="#fff">
+                <rect x="43" y="4" width="14" height="92" rx="7" />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(60 50 50)"
+                />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(120 50 50)"
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div
+          class="row"
+          style="
+            position: absolute;
+            left: 80px;
+            right: 80px;
+            top: 172px;
+            gap: 48px;
+            height: 490px;
+          "
+        >
+          <div
+            class="ph a"
+            data-img="howto"
+            style="
+              width: 460px;
+              height: 490px;
+              border-radius: 28px;
+              background: #066cf4;
+            "
+          >
+            <span class="lb">TYPE 02</span
+            ><svg viewBox="0 0 400 400" width="360">
+              <g>
+                <rect
+                  x="70"
+                  y="50"
+                  width="230"
+                  height="310"
+                  rx="18"
+                  fill="#fff"
+                />
+                <text
+                  x="95"
+                  y="92"
+                  font-size="24"
+                  font-weight="800"
+                  fill="#0a2a66"
+                  font-family="Arial"
+                >
+                  HOW TO
+                </text>
+                <rect
+                  x="95"
+                  y="106"
+                  width="60"
+                  height="5"
+                  rx="2"
+                  fill="#066CF4"
+                />
+                <circle cx="112" cy="160" r="18" fill="#066CF4" />
+                <text
+                  x="112"
+                  y="167"
+                  text-anchor="middle"
+                  font-size="20"
+                  font-weight="800"
+                  fill="#fff"
+                  font-family="Arial"
+                >
+                  1
+                </text>
+                <rect
+                  x="145"
+                  y="148"
+                  width="120"
+                  height="12"
+                  rx="6"
+                  fill="#cfe1fd"
+                />
+                <rect
+                  x="145"
+                  y="166"
+                  width="70"
+                  height="10"
+                  rx="5"
+                  fill="#e3edfd"
+                />
+                <circle cx="112" cy="225" r="18" fill="#066CF4" />
+                <text
+                  x="112"
+                  y="232"
+                  text-anchor="middle"
+                  font-size="20"
+                  font-weight="800"
+                  fill="#fff"
+                  font-family="Arial"
+                >
+                  2
+                </text>
+                <rect
+                  x="145"
+                  y="213"
+                  width="100"
+                  height="12"
+                  rx="6"
+                  fill="#cfe1fd"
+                />
+                <rect
+                  x="145"
+                  y="231"
+                  width="70"
+                  height="10"
+                  rx="5"
+                  fill="#e3edfd"
+                />
+                <circle cx="112" cy="290" r="18" fill="#066CF4" />
+                <text
+                  x="112"
+                  y="297"
+                  text-anchor="middle"
+                  font-size="20"
+                  font-weight="800"
+                  fill="#fff"
+                  font-family="Arial"
+                >
+                  3
+                </text>
+                <rect
+                  x="145"
+                  y="278"
+                  width="125"
+                  height="12"
+                  rx="6"
+                  fill="#cfe1fd"
+                />
+                <rect
+                  x="145"
+                  y="296"
+                  width="70"
+                  height="10"
+                  rx="5"
+                  fill="#e3edfd"
+                />
+              </g>
+              <g>
+                <path d="M240 120L370 60L310 150Z" fill="#fff" />
+                <path
+                  d="M240 120L300 128L370 60"
+                  fill="none"
+                  stroke="#066CF4"
+                  stroke-width="4"
+                />
+              </g>
+            </svg>
+          </div>
+          <div class="a f1 col2">
+            <div>
+              <h4>About</h4>
+              <p>
+                Guides the reader to do an activity or make something. Its
+                purpose is to help readers finish a task step by step.
+              </p>
+            </div>
+            <div class="hr"></div>
+            <div>
+              <h4>Example: How to Make a Paper Airplane</h4>
+              <p style="margin: 0 0 6px">
+                <b>Materials:</b> one sheet of A4 paper.
+              </p>
+              <div class="step">
+                <i>1</i
+                ><span>Fold the paper in half lengthwise, then open it.</span>
+              </div>
+              <div class="step">
+                <i>2</i><span>Fold the top corners to the center line.</span>
+              </div>
+              <div class="step">
+                <i>3</i><span>Fold the new edges to the center again.</span>
+              </div>
+              <div class="step">
+                <i>4</i><span>Fold the plane in half and make the wings.</span>
+              </div>
+              <div class="step">
+                <i>5</i><span>Hold it gently and throw it forward.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="s g"
+        data-t="Manual Text"
+        data-note="Explains how to operate or use a device. Point to the picture, read the example, then the key features."
+      >
+        <div
+          class="panel a"
+          style="
+            left: 0;
+            right: 30px;
+            top: 36px;
+            height: 104px;
+            border-radius: 0 60px 60px 0;
+            overflow: hidden;
+          "
+        >
+          <h2
+            style="
+              position: absolute;
+              left: 80px;
+              top: 0;
+              bottom: 0;
+              margin: 0;
+              display: flex;
+              align-items: center;
+              font-size: 58px;
+            "
+          >
+            Manual Text
+          </h2>
+          <div style="position: absolute; right: -30px; top: 2px">
+            <svg viewBox="0 0 100 100" width="170" height="170">
+              <g fill="#fff">
+                <rect x="43" y="4" width="14" height="92" rx="7" />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(60 50 50)"
+                />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(120 50 50)"
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div
+          class="row"
+          style="
+            position: absolute;
+            left: 80px;
+            right: 80px;
+            top: 172px;
+            gap: 48px;
+            height: 490px;
+          "
+        >
+          <div
+            class="ph a"
+            data-img="manual"
+            style="
+              width: 460px;
+              height: 490px;
+              border-radius: 28px;
+              background: #066cf4;
+            "
+          >
+            <span class="lb">TYPE 03</span
+            ><svg viewBox="0 0 400 400" width="360">
+              <g>
+                <rect
+                  x="104"
+                  y="58"
+                  width="226"
+                  height="314"
+                  rx="10"
+                  fill="#fff"
+                />
+                <rect
+                  x="88"
+                  y="42"
+                  width="226"
+                  height="314"
+                  rx="10"
+                  fill="#0a2a66"
+                />
+                <rect
+                  x="88"
+                  y="42"
+                  width="24"
+                  height="314"
+                  rx="10"
+                  fill="#061a40"
+                />
+                <path d="M276 42h24v64l-12-12-12 12Z" fill="#9ec3fa" />
+                <text
+                  x="213"
+                  y="140"
+                  text-anchor="middle"
+                  font-size="34"
+                  font-weight="800"
+                  fill="#fff"
+                  font-family="Arial"
+                >
+                  USER
+                </text>
+                <text
+                  x="213"
+                  y="178"
+                  text-anchor="middle"
+                  font-size="34"
+                  font-weight="800"
+                  fill="#fff"
+                  font-family="Arial"
+                >
+                  MANUAL
+                </text>
+                <rect
+                  x="173"
+                  y="196"
+                  width="80"
+                  height="4"
+                  rx="2"
+                  fill="#9ec3fa"
+                />
+                <circle
+                  cx="213"
+                  cy="272"
+                  r="46"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="4"
+                />
+                <g fill="#fff">
+                  <ellipse cx="213" cy="248" rx="9" ry="20" />
+                  <ellipse cx="213" cy="296" rx="9" ry="20" />
+                  <ellipse cx="189" cy="272" rx="20" ry="9" />
+                  <ellipse cx="237" cy="272" rx="20" ry="9" />
+                </g>
+                <circle cx="213" cy="272" r="7" fill="#9ec3fa" />
+              </g>
+            </svg>
+          </div>
+          <div class="a f1 col2">
+            <div>
+              <h4>About</h4>
+              <p>
+                Explains how to operate or use a device. Its purpose is to help
+                readers use a tool correctly and safely.
+              </p>
+            </div>
+            <div class="hr"></div>
+            <div>
+              <h4>Example: How to Use an Electric Fan</h4>
+              <p style="margin: 0 0 6px">
+                <b>Safety:</b> keep your fingers away from the blades.
+              </p>
+              <div class="step">
+                <i>1</i><span>Put the fan on a flat, dry surface.</span>
+              </div>
+              <div class="step">
+                <i>2</i><span>Plug the cable into the socket.</span>
+              </div>
+              <div class="step">
+                <i>3</i><span>Press the power button and choose a speed.</span>
+              </div>
+              <div class="step">
+                <i>4</i><span>Turn it off and unplug it after use.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="s g"
+        data-t="Direction Text"
+        data-note="Tells the reader how to reach a place. Point to the picture, read the example, then the key features."
+      >
+        <div
+          class="panel a"
+          style="
+            left: 0;
+            right: 30px;
+            top: 36px;
+            height: 104px;
+            border-radius: 0 60px 60px 0;
+            overflow: hidden;
+          "
+        >
+          <h2
+            style="
+              position: absolute;
+              left: 80px;
+              top: 0;
+              bottom: 0;
+              margin: 0;
+              display: flex;
+              align-items: center;
+              font-size: 58px;
+            "
+          >
+            Direction Text
+          </h2>
+          <div style="position: absolute; right: -30px; top: 2px">
+            <svg viewBox="0 0 100 100" width="170" height="170">
+              <g fill="#fff">
+                <rect x="43" y="4" width="14" height="92" rx="7" />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(60 50 50)"
+                />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(120 50 50)"
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div
+          class="row"
+          style="
+            position: absolute;
+            left: 80px;
+            right: 80px;
+            top: 172px;
+            gap: 48px;
+            height: 490px;
+          "
+        >
+          <div
+            class="ph a"
+            data-img="direction"
+            style="
+              width: 460px;
+              height: 490px;
+              border-radius: 28px;
+              background: #066cf4;
+            "
+          >
+            <span class="lb">TYPE 04</span
+            ><svg viewBox="0 0 400 400" width="360">
+              <ellipse
+                cx="200"
+                cy="376"
+                rx="110"
+                ry="12"
+                fill="#0a2a66"
+                opacity=".35"
+              />
+              <rect
+                x="190"
+                y="40"
+                width="20"
+                height="340"
+                rx="6"
+                fill="#0a2a66"
+              />
+              <g>
+                <path d="M105 70H290L322 100L290 130H105Z" fill="#fff" />
+                <text
+                  x="196"
+                  y="108"
+                  text-anchor="middle"
+                  font-size="21"
+                  font-weight="800"
+                  fill="#0a2a66"
+                  font-family="Arial"
+                >
+                  GO STRAIGHT
+                </text>
+                <path d="M295 150H110L78 180L110 210H295Z" fill="#cfe1fd" />
+                <text
+                  x="204"
+                  y="188"
+                  text-anchor="middle"
+                  font-size="21"
+                  font-weight="800"
+                  fill="#0a2a66"
+                  font-family="Arial"
+                >
+                  TURN LEFT
+                </text>
+                <path d="M105 230H290L322 260L290 290H105Z" fill="#9ec3fa" />
+                <text
+                  x="196"
+                  y="268"
+                  text-anchor="middle"
+                  font-size="21"
+                  font-weight="800"
+                  fill="#0a2a66"
+                  font-family="Arial"
+                >
+                  TURN RIGHT
+                </text>
+              </g>
+            </svg>
+          </div>
+          <div class="a f1 col2">
+            <div>
+              <h4>About</h4>
+              <p>
+                Tells the reader how to reach a place. Its purpose is to help
+                readers find a location.
+              </p>
+            </div>
+            <div class="hr"></div>
+            <div>
+              <h4>Example: How to Get to the School Library</h4>
+              <div class="step">
+                <i>1</i
+                ><span
+                  >Start at the school gate. Go straight and walk past the
+                  canteen.</span
+                >
+              </div>
+              <div class="step">
+                <i>2</i><span>Turn left at the flagpole.</span>
+              </div>
+              <div class="step">
+                <i>3</i><span>Turn right at the science lab.</span>
+              </div>
+              <div class="step">
+                <i>4</i
+                ><span
+                  >The library is next to the garden and across from the
+                  hall.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="s g"
+        data-t="Thank You"
+        data-note="Thank the audience and invite questions."
+      >
+        <div
+          class="panel a"
+          style="
+            left: 40px;
+            right: 40px;
+            top: 52px;
+            bottom: 52px;
+            border-radius: 40px;
+            overflow: hidden;
+          "
+        >
+          <div style="position: absolute; right: 64px; top: 56px">
+            <svg viewBox="0 0 100 100" width="150" height="150">
+              <g fill="#fff">
+                <rect x="43" y="4" width="14" height="92" rx="7" />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(60 50 50)"
+                />
+                <rect
+                  x="43"
+                  y="4"
+                  width="14"
+                  height="92"
+                  rx="7"
+                  transform="rotate(120 50 50)"
+                />
+              </g>
+            </svg>
+          </div>
+          <div style="position: absolute; left: 80px; bottom: 80px">
+            <h1 class="a" style="font-size: 132px">THANK YOU</h1>
+            <p
+              class="a"
+              style="font-size: 34px; font-weight: 600; margin-top: 22px"
+            >
+              for your attention!
+            </p>
+            <div class="rule a" style="margin: 38px 0 22px; width: 440px"></div>
+            <p class="a" style="font-size: 24px">Any questions?</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast"></div>
+    <div id="rot">
+      <span>↻ Rotate to landscape</span><button id="b-rot">✕</button>
+    </div>
+    <div id="notes"></div>
+    <div id="ui">
+      <div id="rail"></div>
+      <button id="b-fs" aria-label="Fullscreen"><i>⛶</i></button>
+    </div>
+    <script>
+      /* ===== EDIT GROUP IDENTITY HERE ===== */
+      const GROUP = {
+        name: "Group 1",
+        members: [
+          { name: "Dyas", photo: "img1.png" },
+          { name: "Aidan Aziz Alvaro", photo: "img2.png" },
+        ],
+        cls: "Class XI-4",
+        school: "SMA Negeri 1 Kota Besi",
+        teacher: "Teacher’s Name",
+      };
+      const IMAGES = {
+        recipe: "",
+        howto: "",
+        manual: "",
+        direction: "",
+      }; /* optional: photo URL or data URI per type */
+      /* ===================================== */
+      const $ = (s) => document.querySelector(s),
+        deck = $("#deck"),
+        S = [...document.querySelectorAll(".s")],
+        ui = $("#ui"),
+        notes = $("#notes");
+      let cur = 0,
+        muted = true,
+        t0 = 0,
+        swiped = 0,
+        hideT,
+        ac;
+      S.forEach((s) => {
+        if (!s.classList.contains("dark"))
+          s.insertAdjacentHTML(
+            "beforeend",
+            '<div class="ft">Types of Procedure Text · <span data-g="name"></span></div>',
+          );
+        s.querySelectorAll(".a").forEach((e, i) =>
+          e.style.setProperty("--i", i),
+        );
+      });
+      {
+        let n = "",
+          k = 0;
+        S.forEach((s) => {
+          if (s.classList.contains("sec")) {
+            k++;
+            n = s.dataset.sec;
+            return;
+          }
+          if (n && !("nosec" in s.dataset))
+            s.insertAdjacentHTML(
+              "beforeend",
+              '<div class="pt">0' + k + " · " + n + "</div>",
+            );
+        });
+      }
+      document.querySelectorAll("[data-g]").forEach((e) => {
+        const v = GROUP[e.dataset.g];
+        e.innerHTML = Array.isArray(v)
+          ? v
+              .map(
+                (m) =>
+                  '<li class="mb"><div class="av" aria-label="' + m.name + '"><span>📷</span><img alt=""></div><b>' +
+                  m.name +
+                  "</b></li>",
+              )
+              .join("")
+          : v;
+      });
+      document.title = "Types of Procedure Text · " + GROUP.name;
+      document.querySelectorAll(".ph").forEach((e) => {
+        const u = IMAGES[e.dataset.img];
+        if (u) {
+          const i = new Image();
+          i.alt = e.dataset.img;
+          i.src = new URL(u, document.baseURI).href;
+          e.append(i);
+        }
+      });
+      function setAv(img, src) {
+        img.onload = () => {
+          img.parentNode.classList.add("has");
+          buildRail();
+        };
+        img.onerror = () => img.parentNode.classList.remove("has");
+        img.src = new URL(src, document.baseURI).href;
+      }
+      document.querySelectorAll(".av").forEach((av, i) => {
+        const img = av.querySelector("img");
+        setAv(img, GROUP.members[i].photo);
+      });
+      let rotOff = 0;
+      function fit() {
+        const v = window.visualViewport,
+          w = v ? v.width : innerWidth,
+          h = v ? v.height : innerHeight,
+          pw = ui.offsetWidth || 0,
+          aw = Math.max(80, w - pw);
+        deck.style.left = pw + aw / 2 + "px";
+        deck.style.transform =
+          "translate3d(-50%,-50%,0) scale(" +
+          Math.min(aw / 1280, h / 720) +
+          ")";
+      }
+      function rot() {
+        $("#rot").classList.toggle(
+          "on",
+          !rotOff && innerHeight > innerWidth && innerWidth < 700,
+        );
+      }
+      function toast(m) {
+        const t = $("#toast");
+        t.textContent = m;
+        t.classList.add("on");
+        setTimeout(() => t.classList.remove("on"), 3200);
+      }
+      function go(n, snd) {
+        n = Math.max(0, Math.min(S.length - 1, n));
+        if (n == cur && S[n].classList.contains("on")) return;
+        deck.style.setProperty("--dir", n >= cur ? 1 : -1);
+        const o = S[cur];
+        if (n != cur) {
+          o.classList.add("out");
+          clearTimeout(o._t);
+          o._t = setTimeout(() => o.classList.remove("out"), 600);
+          S[n].classList.remove("out");
+        }
+        S.forEach((s, i) => {
+          s.classList.toggle("on", i == n);
+          s.classList.toggle("pv", i < n);
+        });
+        if (n != cur && snd !== 0) beep();
+        cur = n;
+        $("#bar").style.width = ((n + 1) / S.length) * 100 + "%";
+        [...$("#rail").children].forEach((b, i) => {
+          b.classList.toggle("cur", i == n);
+          if (i == n) b.scrollIntoView({ block: "nearest" });
+        });
+      }
+      function beep() {
+        if (muted) return;
+        try {
+          ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+          const o = ac.createOscillator(),
+            g = ac.createGain();
+          o.frequency.value = 520;
+          g.gain.value = 0.05;
+          o.connect(g);
+          g.connect(ac.destination);
+          o.start();
+          g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.15);
+          o.stop(ac.currentTime + 0.15);
+        } catch (e) {}
+      }
+      const nx = () => go(cur + 1),
+        pv = () => go(cur - 1);
+      function buildRail() {
+        const r = $("#rail");
+        r.innerHTML = "";
+        S.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.setAttribute("aria-label", "Slide " + (i + 1) + ": " + s.dataset.t);
+          const th = document.createElement("div");
+          th.className = "th";
+          const c = s.cloneNode(true);
+          c.classList.remove("on", "pv", "out");
+          c.classList.add("tc");
+          c.querySelectorAll("input").forEach((x) => x.remove());
+          th.append(c);
+          const n = document.createElement("span");
+          n.className = "nm";
+          n.textContent = i + 1;
+          b.append(n, th);
+          b.onclick = () => go(i);
+          if (i == cur) b.classList.add("cur");
+          r.append(b);
+        });
+      }
+      function fs() {
+        const d = document,
+          e = d.documentElement,
+          on = d.fullscreenElement || d.webkitFullscreenElement,
+          rq = e.requestFullscreen || e.webkitRequestFullscreen;
+        if (on) {
+          (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+        } else if (rq) {
+          try {
+            const p = rq.call(e, { navigationUI: "hide" });
+            if (p && p.catch)
+              p.catch(() => toast("Fullscreen was blocked by the browser."));
+          } catch (x) {}
+        } else
+          toast(
+            "Fullscreen isn’t supported in this browser. Try Add to Home Screen.",
+          );
+      }
+      function show() {}
+      $("#b-rot").onclick = () => {
+        rotOff = 1;
+        rot();
+      };
+      document.querySelectorAll("[data-jump]").forEach(
+        (e) =>
+          (e.onclick = (ev) => {
+            ev.stopPropagation();
+            go(
+              S.indexOf(document.querySelectorAll(".sec")[e.dataset.jump - 1]),
+            );
+          }),
+      );
+
+      $("#b-fs").onclick = fs;
+      ui.addEventListener("click", (e) => e.stopPropagation());
+      let sx,
+        sy,
+        skipSwipe = 0;
+
+      addEventListener(
+        "touchstart",
+        (e) => {
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+          skipSwipe = !!e.target.closest("#ui");
+          show();
+        },
+        { passive: true },
+      );
+      addEventListener(
+        "touchend",
+        (e) => {
+          if (skipSwipe) return;
+          const dx = e.changedTouches[0].clientX - sx,
+            dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) {
+            swiped = Date.now();
+            dy < 0 ? nx() : pv();
+          }
+        },
+        { passive: true },
+      );
+      deck.addEventListener("click", (e) => {
+        if (Date.now() - swiped < 500) return;
+        if (ui.classList.contains("open")) {
+          ui.classList.remove("open");
+          return;
+        }
+        show();
+      });
+
+      addEventListener("mousemove", show);
+      addEventListener("keydown", (e) => {
+        show();
+        const k = e.key;
+        if (
+          k == "ArrowRight" ||
+          k == "ArrowDown" ||
+          k == " " ||
+          k == "PageDown"
+        ) {
+          e.preventDefault();
+          nx();
+        } else if (k == "ArrowLeft" || k == "ArrowUp" || k == "PageUp") pv();
+        else if (k == "Home") go(0);
+        else if (k == "End") go(S.length - 1);
+        else if (k == "f" || k == "F") fs();
+      });
+      const refit = () => {
+        fit();
+        requestAnimationFrame(fit);
+        setTimeout(fit, 200);
+        setTimeout(fit, 600);
+        rot();
+      };
+      ["resize", "orientationchange"].forEach((ev) =>
+        addEventListener(ev, refit),
+      );
+      ["fullscreenchange", "webkitfullscreenchange"].forEach((ev) =>
+        document.addEventListener(ev, () => {
+          $("#b-fs i").textContent =
+            document.fullscreenElement || document.webkitFullscreenElement
+              ? "✕"
+              : "⛶";
+          refit();
+        }),
+      );
+      if (window.visualViewport) visualViewport.addEventListener("resize", fit);
+      /* ===== AOG7: interactive + moving slides (experimental) ===== */
+      const AOG = true;
+      S.forEach((s) =>
+        s
+          .querySelectorAll(".a")
+          .forEach((e, i) => e.style.setProperty("--d", 4 + (i % 5) * 3)),
+      );
+      function aogMove(x, y) {
+        if (!AOG) return;
+        const r = deck.getBoundingClientRect(),
+          c = (v) => Math.max(-1, Math.min(1, v)).toFixed(3);
+        deck.style.setProperty(
+          "--px",
+          c((x - r.left - r.width / 2) / (r.width / 2)),
+        );
+        deck.style.setProperty(
+          "--py",
+          c((y - r.top - r.height / 2) / (r.height / 2)),
+        );
+      }
+      addEventListener("pointermove", (e) => aogMove(e.clientX, e.clientY));
+      addEventListener(
+        "touchmove",
+        (e) => aogMove(e.touches[0].clientX, e.touches[0].clientY),
+        { passive: true },
+      );
+      deck.addEventListener("pointerdown", (e) => {
+        if (!AOG) return;
+        const t = e.target.closest(".card,.step,.ph,h1,h2,.id");
+        if (!t || t.closest(".av")) return;
+        t.classList.add("pop");
+        setTimeout(() => t.classList.remove("pop"), 150);
+      });
+      buildRail();
+      fit();
+      go(0, 0);
+      rot();
+    </script>
+  </body>
+</html>
